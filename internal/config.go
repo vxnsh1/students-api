@@ -8,7 +8,7 @@ import (
 )
 
 type HTTPServer struct {
-	Addr string
+	Addr string `yaml:"address" env-required:"true"`
 }
 
 type Config struct {
@@ -33,7 +33,7 @@ func MustLoad() *Config{
 	}
 
 	if _, err := os.Stat(configPath); os.IsNotExist(err){
-		log.Fatal("Config file does not exist: %s", configPath)
+		log.Fatalf("Config file does not exist: %s", configPath)
 	}
 
 	var cfg Config 
