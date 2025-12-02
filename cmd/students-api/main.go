@@ -11,6 +11,7 @@ import (
 	"time"
 
 	config "github.com/vxnsh1/students-api/internal"
+	"github.com/vxnsh1/students-api/internal/http/handlers/students"
 )
 
 func main() {
@@ -20,9 +21,7 @@ func main() {
 	// Router
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request){
-		w.Write([]byte("welcome to students api"))
-	})
+	router.HandleFunc("POST /api/students", students.New())
 
 	// Server
 	server := http.Server{
